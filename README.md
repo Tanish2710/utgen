@@ -1,0 +1,29 @@
+# utgen: an offline unit-test generator (starter code)
+
+A small LLM that reads a Python function plus a short spec, writes a pytest file, runs it, and grades it
+with mutation testing (it injects small bugs and checks which ones the tests catch). Runs offline on a laptop.
+Follow the guide doc for every step.
+
+## Layout
+- `phaseA_scratch/`  GPT from scratch: prepare.py (--ext .py), model.py, train.py, sample.py
+- `src/utgen/`       runner (fast test harness), sandbox, mutate (mutation engine), prompt, load_data,
+                     build_dataset, evaluate, reward (RL reward), make_hard_set
+- `train/`           finetune_sft.py (Unsloth LoRA on a Kaggle T4), grpo.py (RL with mutation-score reward)
+- `app/`             utgen_cli.py (terminal tool), web_demo.py (Gradio)
+- `data/raw/`        small samples: 400 KodCode-V1 rows (CC BY-NC 4.0) and all 164 HumanEvalPack Python rows (MIT)
+
+## Smoke test (CPU only, a few minutes)
+```bash
+pip install pytest numpy tokenizers   # + torch for phaseA
+cd src
+python -m utgen.load_data kodcode --from_jsonl ../data/raw/kodcode_sample.jsonl --out ../data/raw/kodcode_problems.jsonl
+python -m utgen.load_data humanevalfix --from_jsonl ../data/raw/humanevalpack_python.jsonl --out ../data/raw/humanevalfix_problems.jsonl
+python -m utgen.build_dataset --problems ../data/raw/kodcode_problems.jsonl --out ../data --min_gold_ms 0.5 --rich_train
+python -m utgen.build_dataset --problems ../data/raw/humanevalfix_problems.jsonl --out ../data --eval_only humanevalfix --min_killable 0 --min_cov 0.5
+python -m utgen.evaluate --data ../data/final/humanevalfix.jsonl --mock gold     # expect 100% everywhere
+python -m utgen.evaluate --data ../data/final/humanevalfix.jsonl --mock trivial  # expect 0% mutation score
+```
+
+Tested during development: phaseA_scratch/*, all of src/utgen/* (with mock models and real dataset samples),
+app/utgen_cli.py against a mock server, and the GRPO reward. train/*.py need a GPU and were only syntax-checked:
+do the 200-example dry run first. Model-written tests are untrusted code: for bulk runs use the Podman sandbox (see Containerfile and guide step B.4).

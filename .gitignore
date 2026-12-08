@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- utgen project ---
+data/raw/*
+!data/raw/kodcode_sample.jsonl
+!data/raw/humanevalpack_python.jsonl
+data/interim/
+data/final/
+data/scratch/
+data/smoke/
+models/
+runs/
+*.gguf
+*.safetensors
+*.pt
+*.bin
+results/*.jsonl
+!results/summary.csv
+llama.cpp/
+.env
+.vscode/
+.idea/

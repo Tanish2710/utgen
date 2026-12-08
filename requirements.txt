@@ -1,0 +1,8 @@
+# laptop. Install torch separately: --index-url https://download.pytorch.org/whl/xpu
+pytest
+numpy
+tokenizers
+datasets
+gradio
+huggingface_hub
+# Kaggle (Phases D, E): pip install unsloth pytest
