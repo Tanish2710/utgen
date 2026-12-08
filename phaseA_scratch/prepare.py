@@ -58,13 +58,17 @@ def main():
     eot_id = tok.token_to_id(EOT)
 
     # 2) encode each split into one long uint16 array, files separated by <|endoftext|>
+    # 3) encode in chunks and append to disk, so hundreds of millions of tokens never sit in RAM at once
     for name, docs in splits.items():
-        ids = []
-        for enc in tok.encode_batch(docs):
-            ids.extend(enc.ids); ids.append(eot_id)
-        arr = np.array(ids, dtype=np.uint16)
-        arr.tofile(out / f"{name}.bin")
-        print(f"{name}: {len(arr)/1e6:.2f}M tokens")
+        n_tok = 0
+        with open(out / f"{name}.bin", "wb") as f:
+            for i in range(0, len(docs), 2000):
+                ids = []
+                for enc in tok.encode_batch(docs[i:i + 2000]):
+                    ids.extend(enc.ids); ids.append(eot_id)
+                np.array(ids, dtype=np.uint16).tofile(f)
+                n_tok += len(ids)
+        print(f"{name}: {n_tok/1e6:.2f}M tokens")
 
 
 if __name__ == "__main__":
