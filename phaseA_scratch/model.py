@@ -88,10 +88,11 @@ class GPT(nn.Module):
         x = self.tok_emb(idx) + self.pos_emb(pos)
         for blk in self.blocks:
             x = blk(x)
+        if targets is None:
+            # generation only needs the next token: score the LAST position only (saves ~T x memory)
+            return self.head(self.ln_f(x[:, [-1], :])), None
         logits = self.head(self.ln_f(x))
-        loss = None
-        if targets is not None:
-            loss = F.cross_entropy(logits.float().view(-1, logits.size(-1)), targets.view(-1))
+        loss = F.cross_entropy(logits.float().view(-1, logits.size(-1)), targets.view(-1))
         return logits, loss
 
     @torch.no_grad()
