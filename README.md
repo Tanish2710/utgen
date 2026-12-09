@@ -41,3 +41,16 @@ do the 200-example dry run first. Model-written tests are untrusted code: for bu
 
 Samples: [laptop model](report/phaseA/sample_tiny17m.txt), [Kaggle model](report/phaseA/sample_gpt46m.txt).
 Training logs: [laptop](report/phaseA/log_tiny17m.csv), [Kaggle](report/phaseA/log_gpt46m.csv).
+
+### Phase B: verified dataset
+
+| | Count |
+|---|---|
+| KodCode problems processed | 40,000 |
+| Kept after verification | 35,419 (88.5%) |
+| Rejected: too few killable mutants / gold tests fail / weak tests / low coverage | 3,709 / 595 / 224 / 53 |
+| Train / val / test examples | 31,878 / 1,771 / 1,770 |
+| Share of examples showing buggy code | 40.4% |
+| HumanEvalFix real-bug test set | 163 of 164 problems |
+
+Sanity check on HumanEvalFix: gold tests score 100% mutation score and 100% bug detection; a trivial "function exists" test scores 0%.
