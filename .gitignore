@@ -236,8 +236,8 @@ runs/
 *.safetensors
 *.pt
 *.bin
-results/*.jsonl
-!results/summary.csv
+**/results/*.jsonl
+!**/results/summary.csv
 llama.cpp/
 .env
 .vscode/
