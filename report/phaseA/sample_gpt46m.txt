@@ -1,0 +1,20 @@
+def test_getall_hostnames(self):
+    """Tests that getall_hostnames() is the correct hostnames."""
+    # Create hostnames to create hostnames on the host.
+    host_names = self.GetHostnames()
+    host_names = self.GetHostnames()
+    host_names.append(host_names[1])
+    self.client.add_host(host_names[0])
+    self.assertEqual(set(host_names), set(host_names))
+
+
+def test_gethostnames_with_ipaddress(self):
+    """Tests that gethostnames() works with IP address.
+    """
+    host_names = self.GetHostnames()
+    host_names.append(self.host_names[0])
+    self.client.add_host(host_names[1])
+    self.assertEqual(set(host_names), set(host_names))
+
+
+class HostnamesTestCase(

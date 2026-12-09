@@ -27,3 +27,17 @@ python -m utgen.evaluate --data ../data/final/humanevalfix.jsonl --mock trivial 
 Tested during development: phaseA_scratch/*, all of src/utgen/* (with mock models and real dataset samples),
 app/utgen_cli.py against a mock server, and the GRPO reward. train/*.py need a GPU and were only syntax-checked:
 do the 200-example dry run first. Model-written tests are untrusted code: for bulk runs use the Podman sandbox (see Containerfile and guide step B.4).
+
+## Results so far
+
+### Phase A: GPT trained from scratch on Python code
+
+![Loss curves](report/phaseA/loss_curves.png)
+
+| Model | Parameters | Training tokens | Hardware | Speed (tok/s) | Final val loss | Valid Python (parse rate) |
+|---|---|---|---|---|---|---|
+| Laptop debug model | 16.9M | ~25M | Intel Core Ultra 7 iGPU (XPU, bf16) | ~16,400 | 2.585 | n/a (tokenizer was later replaced) |
+| Kaggle model | ~46M | ~330M | 2 x NVIDIA T4 (fp16, DDP) | 78,072 | 1.661 | 24.0 |
+
+Samples: [laptop model](report/phaseA/sample_tiny17m.txt), [Kaggle model](report/phaseA/sample_gpt46m.txt).
+Training logs: [laptop](report/phaseA/log_tiny17m.csv), [Kaggle](report/phaseA/log_gpt46m.csv).
