@@ -55,5 +55,5 @@ Training logs: [laptop](report/phaseA/log_tiny17m.csv), [Kaggle](report/phaseA/l
 
 Sanity check on HumanEvalFix: gold tests score 100% mutation score and 100% bug detection; a trivial "function exists" test scores 0%.
 
-Leakage check: 0 problems shared between the train/val/test splits.
-Length (Qwen tokenizer): median 764 tokens, 99th percentile 1483; 0.0% of training examples are over 4,096 tokens and are dropped during training.
+- Leakage check: 0 problems shared between the train/val/test splits.
+- Length (Qwen tokenizer): median 764 tokens, 99th percentile 1483; 0.0% of training examples are over 4,096 tokens and are dropped during training.
