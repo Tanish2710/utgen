@@ -6,8 +6,8 @@ with mutation testing (it injects small bugs and checks which ones the tests cat
 ## Project log
 | Date | Milestone | Result | Problem solved / lesson |
 |---|---|---|---|
-| Dec 7, 2026| Scoped the project | Pivoted from a C compiler-error tutor to a unit-test generator | Chose a task with an automatic, objective score (mutation testing) |
-| Dec 8, 2026| Test harness, mutation engine, Fedora + Intel GPU setup | Sandboxed pytest runner with coverage and mutant kills | Infinite-loop mutants stalled runs → adaptive per-mutant timeouts |
+| Dec 7, 2026 | Scoped the project | Pivoted from a C compiler-error tutor to a unit-test generator | Chose a task with an automatic, objective score (mutation testing) |
+| Dec 8, 2026 | Test harness, mutation engine, Fedora + Intel GPU setup | Sandboxed pytest runner with coverage and mutant kills | Infinite-loop mutants stalled runs → adaptive per-mutant timeouts |
 | Dec 8, 2026 | Phase A: 16.9M GPT on laptop iGPU | val loss 2.585 at ~16k tok/s | Tokenizing 1 GB of code ran out of RAM → chunked encoding |
 | Dec 9, 2026 | Phase A: 46M GPT on 2×T4 (DDP) | val loss 1.661, 24% valid Python | Sampling was killed for memory → score only the last position, smaller batches |
 | Dec 9, 2026 | Phase B: verified dataset | 35,419 problems, 0 split leakage | Clean vs mutated code had different formatting (a shortcut the model could learn) → normalized both |
@@ -68,4 +68,5 @@ Sanity check on HumanEvalFix: gold tests score 100% mutation score and 100% bug 
 - Leakage check: 0 problems shared between the train/val/test splits.
 - Length (Qwen tokenizer): median 764 tokens, 99th percentile 1483; 0.0% of training examples are over 4,096 tokens and are dropped during training.
 
+## License
 Code: MIT. Data samples keep their own licences (KodCode: CC BY-NC 4.0, HumanEvalPack: MIT).
