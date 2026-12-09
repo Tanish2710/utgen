@@ -42,6 +42,8 @@ do the 200-example dry run first. Model-written tests are untrusted code: for bu
 
 ![Loss curves](report/phaseA/loss_curves.png)
 
+x-axis is optimizer steps; the Kaggle run uses about 8× more tokens per step.
+
 | Model | Parameters | Training tokens | Hardware | Speed (tok/s) | Final val loss | Valid Python (parse rate) |
 |---|---|---|---|---|---|---|
 | Laptop debug model | 16.9M | ~25M | Intel Core Ultra 7 iGPU (XPU, bf16) | ~16,400 | 2.585 | n/a (tokenizer was later replaced) |
@@ -65,3 +67,5 @@ Sanity check on HumanEvalFix: gold tests score 100% mutation score and 100% bug 
 
 - Leakage check: 0 problems shared between the train/val/test splits.
 - Length (Qwen tokenizer): median 764 tokens, 99th percentile 1483; 0.0% of training examples are over 4,096 tokens and are dropped during training.
+
+Code: MIT. Data samples keep their own licences (KodCode: CC BY-NC 4.0, HumanEvalPack: MIT).
