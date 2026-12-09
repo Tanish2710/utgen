@@ -4,6 +4,15 @@ A small LLM that reads a Python function plus a short spec, writes a pytest file
 with mutation testing (it injects small bugs and checks which ones the tests catch). Runs offline on a laptop.
 Follow the guide doc for every step.
 
+## Project log
+| Date | Milestone | Result | Problem solved / lesson |
+|---|---|---|---|
+| Dec 7 | Scoped the project | Pivoted from a C compiler-error tutor to a unit-test generator | Chose a task with an automatic, objective score (mutation testing) |
+| Dec 8 | Test harness, mutation engine, Fedora + Intel GPU setup | Sandboxed pytest runner with coverage and mutant kills | Infinite-loop mutants stalled runs → adaptive per-mutant timeouts |
+| Dec 8 | Phase A: 16.9M GPT on laptop iGPU | val loss 2.585 at ~16k tok/s | Tokenizing 1 GB of code ran out of RAM → chunked encoding |
+| Dec 9 | Phase A: 46M GPT on 2×T4 (DDP) | val loss 1.661, 24% valid Python | Sampling was killed for memory → score only the last position, smaller batches |
+| Dec 9 | Phase B: verified dataset | 35,419 problems, 0 split leakage | Clean vs mutated code had different formatting (a shortcut the model could learn) → normalized both |
+
 ## Layout
 - `phaseA_scratch/`  GPT from scratch: prepare.py (--ext .py), model.py, train.py, sample.py
 - `src/utgen/`       runner (fast test harness), sandbox, mutate (mutation engine), prompt, load_data,
